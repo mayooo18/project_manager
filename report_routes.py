@@ -274,6 +274,8 @@ def send_weekly_report_email(report):
             f"<p>{COMPANY['name']}<br>{COMPANY['phone']}</p>")
     msg = MIMEMultipart('mixed')
     msg['To'] = customer.email
+    if customer.cc_header:
+        msg['Cc'] = customer.cc_header
     msg['From'] = 'me'
     msg['Subject'] = f"Weekly progress report — {period}"
     alt = MIMEMultipart('alternative')

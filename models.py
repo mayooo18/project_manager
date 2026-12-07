@@ -499,6 +499,9 @@ class Customer(db.Model):
     user_id = db.Column(db.Integer, db.ForeignKey('user.id'), nullable=False)
     name = db.Column(db.String(150), nullable=False)
     email = db.Column(db.String(150))
+    # Optional extra addresses CC'd on every document sent to this customer
+    # (proposals, contracts, invoices, receipts, reports). Comma-separated.
+    cc_emails = db.Column(db.Text)
     phone = db.Column(db.String(30))
     address = db.Column(db.String(250))
     notes = db.Column(db.Text)
@@ -508,6 +511,19 @@ class Customer(db.Model):
     approvers = db.relationship('CustomerApprover', back_populates='customer',
                                 cascade='all, delete-orphan',
                                 order_by='CustomerApprover.id')
+
+    @property
+    def cc_header(self):
+        """Clean comma-joined CC list for a MIME 'Cc' header, or None if empty.
+
+        Accepts commas or newlines as separators and drops blanks, so a
+        customer with no extra addresses yields None (no Cc header added).
+        """
+        if not self.cc_emails:
+            return None
+        parts = [p.strip() for p in self.cc_emails.replace('\n', ',').split(',')]
+        parts = [p for p in parts if p]
+        return ', '.join(parts) or None
 
 
 class Location(db.Model):

@@ -8,7 +8,7 @@
 
   <form method="POST" class="form-card">
     {{ form.hidden_tag() }}
-    {% for field in [form.name, form.email, form.phone, form.address] %}
+    {% for field in [form.name, form.email, form.cc_emails, form.phone, form.address] %}
     <div class="field">
       {{ field.label }}
       {{ field(class_='fld') }}
@@ -19,7 +19,7 @@
       {{ form.notes.label }}
       {{ form.notes(class_='fld', rows=3) }}
     </div>
-    <p class="hint">The email is where contracts, invoices and lot releases are sent when you use "Email".</p>
+    <p class="hint">The email is where contracts, invoices and lot releases are sent when you use "Email". Add any extra addresses (comma-separated) under CC emails to copy them on every send.</p>
     <div class="form-foot">
       <a href="{{ url_for('quotes.customer_detail', customer_id=customer.id) }}" class="c-accent" style="font-size:.88rem;">← Cancel</a>
       {{ form.submit(class_='btn') }}

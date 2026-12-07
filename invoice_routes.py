@@ -491,6 +491,8 @@ def send_suspension_notice_email(invoice):
 
     msg = MIMEMultipart('mixed')
     msg['To'] = customer.email
+    if customer.cc_header:
+        msg['Cc'] = customer.cc_header
     msg['From'] = 'me'
     msg['Subject'] = (f"Notice of intent to suspend work — invoice "
                       f"{invoice.number or invoice.id}")
@@ -536,6 +538,8 @@ def send_invoice_email(invoice):
 
     msg = MIMEMultipart('mixed')
     msg['To'] = customer.email
+    if customer.cc_header:
+        msg['Cc'] = customer.cc_header
     msg['From'] = 'me'
     msg['Subject'] = f"Invoice {invoice.number or invoice.id} from {COMPANY['name']}: {invoice.title}"
 
@@ -875,6 +879,8 @@ def send_invoice_receipt_email(invoice):
 
     msg = MIMEMultipart('mixed')
     msg['To'] = customer.email
+    if customer.cc_header:
+        msg['Cc'] = customer.cc_header
     msg['From'] = 'me'
     msg['Subject'] = f"Receipt for Invoice {invoice.number or invoice.id} from {COMPANY['name']}"
 

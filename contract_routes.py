@@ -129,6 +129,8 @@ def send_contract_email(contract):
 
     msg = MIMEMultipart('mixed')
     msg['To'] = customer.email
+    if customer.cc_header:
+        msg['Cc'] = customer.cc_header
     msg['From'] = 'me'
     msg['Subject'] = f"Contract from {COMPANY['name']}: {contract.title}"
     alt = MIMEMultipart('alternative')

@@ -354,6 +354,8 @@ def send_receipt_email(invoice, subject, body):
     # Plain-text body keeps the customer's wording exactly as previewed.
     msg = MIMEMultipart('mixed')
     msg['To'] = customer.email
+    if customer.cc_header:
+        msg['Cc'] = customer.cc_header
     msg['From'] = 'me'
     msg['Subject'] = subject or f"Receipt for Invoice {invoice.number or invoice.id}"
     alt = MIMEMultipart('alternative')
@@ -496,6 +498,8 @@ def send_job_complete_email(project, subject, body):
 
     msg = MIMEMultipart('mixed')
     msg['To'] = cust.email
+    if cust.cc_header:
+        msg['Cc'] = cust.cc_header
     msg['From'] = 'me'
     msg['Subject'] = subject or f"Your job is complete — {project.name}"
     alt = MIMEMultipart('alternative')

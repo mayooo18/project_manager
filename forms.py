@@ -224,6 +224,7 @@ class SubcontractorForm(FlaskForm):
 class CustomerForm(FlaskForm):
     name = StringField('Name', validators=[DataRequired(), Length(max=150)])
     email = StringField('Email', validators=[Optional(), Length(max=150)])
+    cc_emails = StringField('CC emails', validators=[Optional(), Length(max=500)])
     phone = StringField('Phone', validators=[Optional(), Length(max=30)])
     address = StringField('Address', validators=[Optional(), Length(max=250)])
     notes = TextAreaField('Notes', validators=[Optional()])

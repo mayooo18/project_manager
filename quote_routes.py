@@ -463,6 +463,8 @@ def send_quote_email(quote):
 
     msg = MIMEMultipart('mixed')
     msg['To'] = customer.email
+    if customer.cc_header:
+        msg['Cc'] = customer.cc_header
     msg['From'] = 'me'
     msg['Subject'] = f"{COMPANY['doc_title'].title()} from {COMPANY['name']}: {quote.title}"
 

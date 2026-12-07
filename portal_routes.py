@@ -127,6 +127,8 @@ def send_portal_email(project):
 
     msg = MIMEMultipart('alternative')
     msg['To'] = customer.email
+    if customer.cc_header:
+        msg['Cc'] = customer.cc_header
     msg['From'] = 'me'
     msg['Subject'] = f"Your project with {COMPANY['name']}: {project.name}"
     msg.attach(MIMEText(html, 'html'))
