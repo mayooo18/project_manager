@@ -316,6 +316,8 @@ def send_change_order_email(change_order):
         company=COMPANY)
     message = MIMEMultipart('mixed')
     message['To'] = customer.email
+    if customer.cc_header:
+        message['Cc'] = customer.cc_header
     message['From'] = 'me'
     message['Subject'] = (
         f"Change Order {change_order.number} from {COMPANY['name']}: "

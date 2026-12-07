@@ -287,7 +287,7 @@ def login():
             if not user.active:
                 flash('That account has been disabled. Ask the owner to re-enable it.')
                 return redirect(url_for('login'))
-            login_user(user)
+            login_user(user, remember=True)
             session.permanent = True
             flash('Logged in successfully.')
             return redirect(url_for('home'))

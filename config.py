@@ -64,7 +64,10 @@ class Config:
     # Tie the CSRF token lifetime to the session (1 day) rather than the
     # default 1 hour, so a form left open a while doesn't fail on submit.
     WTF_CSRF_TIME_LIMIT = None
-    PERMANENT_SESSION_LIFETIME = timedelta(days=1)
+    PERMANENT_SESSION_LIFETIME = timedelta(days=30)
+    REMEMBER_COOKIE_DURATION = timedelta(days=30)
+    REMEMBER_COOKIE_SECURE = ENVIRONMENT == 'production'
+    REMEMBER_COOKIE_HTTPONLY = True
     
     # Session configuration to prevent issues
     SESSION_COOKIE_SECURE = ENVIRONMENT == 'production'
